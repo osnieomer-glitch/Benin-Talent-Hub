@@ -1,0 +1,411 @@
+﻿:root {
+    --primary-color: #075525; /* vert de l'eau */
+    --primary-color-dark: #075525;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #075525;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+    transition: all 0.3s ease;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+/* Hero Section */
+.bg-gradient-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-color-dark) 100%);
+}
+
+.hero-section h1 {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-overlay {
+    background: linear-gradient(180deg, rgba(5, 65, 28, 0.411) 0%, rgba(4, 53, 23, 0.479) 100%);
+    backdrop-filter: blur(1px);
+}
+
+.hero-section .lead,
+.hero-section .display-4,
+.hero-section .btn {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cards */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+
+.category-card {
+    cursor: pointer;
+}
+
+.category-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8faf8;
+    border-radius: 50%;
+}
+
+.service-card .card-img-top {
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .card-img-top {
+    transform: scale(1.05);
+    overflow: hidden;
+}
+
+/* Pricing Cards */
+.pricing-card {
+    transition: transform 0.3s ease;
+}
+
+.pricing-card:hover {
+    transform: scale(1.05);
+}
+
+/* Search Form */
+.search-form .input-group {
+    background: white;
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.search-form .form-control,
+.search-form .form-select {
+    border: none;
+    padding: 15px 25px;
+}
+
+.search-form .btn {
+    border-radius: 0 50px 50px 0;
+    padding: 15px 30px;
+}
+
+/* Footer */
+.footer a {
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Utilities */
+.badge {
+    padding: 0.5em 1em;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .display-4 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Dashboard Styles */
+.sidebar {
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    height: 100vh;
+    max-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #f8f9fa;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.sidebar.client-sidebar {
+    background: linear-gradient(180deg, #eef7f0 0%, #f9fcf8 100%);
+    border-right: 1px solid rgba(7, 85, 37, 0.08);
+}
+
+.sidebar.freelancer-sidebar {
+    background: linear-gradient(180deg, #f4fbf7 0%, #fdfdfd 100%);
+    border-right: 1px solid rgba(40, 167, 69, 0.12);
+}
+
+.sidebar .nav-link {
+    color: #333;
+    padding: 12px 20px;
+    margin: 5px 10px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.sidebar.client-sidebar .nav-link,
+.sidebar.freelancer-sidebar .nav-link {
+    color: #1e4d30;
+}
+
+.sidebar .nav-link:hover {
+    background: rgba(229, 245, 236, 0.8);
+    color: #075525;
+}
+
+.sidebar.client-sidebar .nav-link:hover,
+.sidebar.freelancer-sidebar .nav-link:hover {
+    background: rgba(7, 85, 37, 0.1);
+    color: #075525;
+}
+
+.sidebar .nav-link.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.sidebar.client-sidebar .nav-link.active,
+.sidebar.freelancer-sidebar .nav-link.active {
+    background: #075525;
+    color: white;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 999px;
+}
+
+/* Dashboard Layout */
+body {
+    overflow-x: hidden;
+}
+
+/* Category Cards - Admin */
+.category-card-compact {
+    width: 50px !important;
+    height: 50px !important;
+    min-width: 50px;
+    min-height: 50px;
+}
+
+.category-card-compact .card {
+    width: 100%;
+    height: 100%;
+}
+
+.stat-card {
+    border-left: 4px solid var(--primary-color);
+}
+
+.table-actions .btn {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+/* Messages */
+.message-list {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.message-item {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.message-item:hover {
+    background: #f8f9fa;
+}
+
+.message-item.unread {
+    background: #e7f3ff;
+    font-weight: 600;
+}
+
+.chat-container {
+    height: 500px;
+    overflow-y: auto;
+    padding: 20px;
+    background: #f8f9fa;
+}
+
+.message-bubble {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+}
+
+.message-sent {
+    background: var(--primary-color);
+    color: white;
+    margin-left: auto;
+}
+
+.message-received {
+    background: white;
+    margin-right: auto;
+}
+
+/* Profile */
+.profile-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-color-dark) 100%);
+    color: white;
+    padding: 40px 0;
+    margin-bottom: 30px;
+}
+
+/* Override Bootstrap primary classes to use site primary color */
+.text-primary { color: var(--primary-color) !important; }
+.bg-primary { background-color: var(--primary-color) !important; color: #fff !important; }
+.border-primary { border-color: var(--primary-color) !important; }
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+}
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-color-dark);
+    border-color: var(--primary-color-dark);
+}
+.badge.bg-primary { background-color: var(--primary-color) !important; }
+
+/* Stronger overrides to ensure primary color dominates over Bootstrap defaults */
+.navbar .navbar-brand { color: var(--primary-color-dark) !important; }
+.navbar .nav-link { color: rgba(0,0,0,0.75) !important; }
+.navbar .nav-link:hover { color: var(--primary-color-dark) !important; }
+
+/* Primary buttons and outlines */
+.btn-primary {
+    background-color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+    color: #fff !important;
+}
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--primary-color-dark) !important;
+    border-color: var(--primary-color-dark) !important;
+}
+.btn-outline-primary {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+.btn-outline-primary:hover {
+    background-color: var(--primary-color) !important;
+    color: #fff !important;
+}
+
+/* Outline success used on some cards -> make it use primary color too */
+.btn-outline-success {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+.btn-outline-success:hover {
+    background-color: var(--primary-color) !important;
+    color: #fff !important;
+}
+
+/* Links and headings using text-primary */
+.text-primary { color: var(--primary-color) !important; }
+.border-primary { border-color: var(--primary-color) !important; }
+
+/* Ensure badges and small UI elements follow primary */
+.badge { background-color: rgba(0,0,0,0.05); }
+.badge.bg-primary { background-color: var(--primary-color) !important; color: #fff !important; }
+
+.profile-photo {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Loading Animation */
+.spinner-border {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    vertical-align: text-bottom;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spinner-border 0.75s linear infinite;
+}
+
+@keyframes spinner-border {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Print Styles */
+@media print {
+    .navbar, .sidebar, .footer {
+        display: none;
+    }
+}
